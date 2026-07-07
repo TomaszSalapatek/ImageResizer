@@ -1,14 +1,14 @@
 import re
 from datetime import datetime
 
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    return "<h1>Hello, User!</h1>"
+    return render_template("index.html")
 
 
 @app.route("/hello/<name>")
@@ -30,24 +30,12 @@ def hello_there(name):
 
 @app.route("/about")
 def show_about():
-    content = "Here is powerfull web app which can resize image basing on megapixel. For space optimalization, but also for making images more artistic"
-    return content
+    return render_template("about.html")
 
 @app.route("/contact")
 def show_contact():
-    return """
-<h2>Contact</h2>
-<p>Email: placeholder@mail.com</p>
-<p>Tel: +48 xxx-xxx-xxx</p>
-"""
+    return render_template("contact.html") 
 
 @app.route("/project")
 def show_actual_version():
-    return """
-<h2>Pixel Resizer</h2>
-<p>Version: 0.1</p>
-<p>Features</p>
-<p>Resize images</p>
-<p>Choose amount of megapixels</p>
-<p>Download results</p>
-"""
+    return render_template("project.html")
