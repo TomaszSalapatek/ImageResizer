@@ -8,13 +8,14 @@
 
     <h1>Pixel Resizer</h1>
 
-    <p>
-            Version: 0.1 <br>
-            Features <br>
-            Resize images <br>
-            Choose amount of megapixels <br>
-            Download results <br>
-    </p>
+    <ul>
+        {% for feature in features %}
+        <li>{{ feature }}</li>
+        {% endfor %}
+    </ul>
+
+    <p>Author: {{author}}</p>
+    <p>Status: {{status}}</p>
 
 </body>
 </html>
